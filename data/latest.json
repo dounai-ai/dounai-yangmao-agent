@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-26",
+ "generated_at": "2026-12-26T09:59:42.076417+08:00",
+ "items": [
+  {
+   "title": "云服务免费额度限时领取，1月1日截止",
+   "link": "https://example.com/x",
+   "summary": "真免费",
+   "published": "",
+   "source": "fixture",
+   "bucket": "真免费",
+   "needs_card": false,
+   "deadline_hint": "限时",
+   "score": 5,
+   "id": "f40eb1fcb2d9"
+  },
+  {
+   "title": "视频会员首月0元，需绑卡自动续费",
+   "link": "https://example.com/y",
+   "summary": "trial",
+   "published": "",
+   "source": "fixture",
+   "bucket": "要绑卡/试用",
+   "needs_card": true,
+   "deadline_hint": "",
+   "score": -1,
+   "id": "be50dfea0f50"
+  }
+ ],
+ "errors": [],
+ "brief_md": "# 豆奶羊毛简报 2026-12-26\n\n## 真免费（1）\n- [云服务免费额度限时领取，1月1日截止](https://example.com/x) — fixture · ⏰限时\n\n## 要绑卡/试用（1）\n- [视频会员首月0元，需绑卡自动续费](https://example.com/y) — fixture\n\n## 待核实（0）\n- 今天没有新的。\n",
+ "llm_intro": false,
+ "github": {
+  "pushed": false,
+  "reason": "connector not configured"
+ }
+}
