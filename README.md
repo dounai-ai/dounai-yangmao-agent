@@ -9,7 +9,7 @@ doesn't have to.
 ## What it does
 
 1. Wakes up on its Sprite (sleeps for free the rest of the time).
-2. Scans public RSS feeds (`sources.json` — bring your own 羊毛 sources).
+2. Scans public sources (`sources.json` — V2EX freebie/discount/free nodes via its topic API, plus Hacker News; bring your own 羊毛 sources). Retries transient failures and drops stale (>14d) posts.
 3. Classifies every find into **真免费 (truly free)** vs **要绑卡/试用
    (card-required / trial trap)** vs 待核实， and flags deadline hints
    (截止 / 限时 / dates) so nothing expires unnoticed.

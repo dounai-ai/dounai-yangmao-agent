@@ -1,5 +1,1 @@
-[
-  {"name": "LINUX DO hot", "url": "https://linux.do/hot.rss"},
-  {"name": "LINUX DO latest", "url": "https://linux.do/latest.rss"},
-  {"name": "Hacker News front page", "url": "https://hnrss.org/frontpage"}
-]
+[{"hint":"羊毛 免费","name":"V2EX 薅羊毛","url":"https://www.v2ex.com/api/topics/show.json?node_name=freebie"},{"hint":"优惠 福利","name":"V2EX 优惠信息","url":"https://www.v2ex.com/api/topics/show.json?node_name=discount"},{"hint":"免费 赠送","name":"V2EX 免费赠送","url":"https://www.v2ex.com/api/topics/show.json?node_name=free"},{"name":"Hacker News front page","url":"https://hnrss.org/frontpage"}]

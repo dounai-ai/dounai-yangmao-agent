@@ -40,9 +40,34 @@ def load_sources() -> list[dict]:
 
 
 def fetch_feed(url: str, timeout: int = 15) -> list[dict]:
-    req = urllib.request.Request(url, headers={"User-Agent": "dounai-yangmao-agent/0.1"})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read()
+    # Some public feeds (e.g. linux.do RSS) 403 non-browser agents outright;
+    # sources.json therefore sticks to feeds/APIs that answer plain clients.
+    # Retry once: hnrss and friends intermittently time out / 502.
+    last_exc: Exception | None = None
+    raw = b""
+    for _attempt in range(2):
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (compatible; dounai-yangmao-agent/0.2)",
+            "Accept": "application/rss+xml, application/atom+xml, application/json, text/xml",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+            break
+        except Exception as exc:  # noqa: BLE001 - re-raised after retry
+            last_exc = exc
+    else:
+        raise last_exc  # type: ignore[misc]
+    # JSON topic lists (V2EX /api/topics/show.json?node_name=freebie etc.)
+    if raw.lstrip()[:1] in (b"[", b"{"):
+        data = json.loads(raw.decode("utf-8", "replace"))
+        rows = data if isinstance(data, list) else data.get("topics", [])
+        return [{
+            "title": (r.get("title") or "").strip(),
+            "link": r.get("url") or "",
+            "summary": re.sub(r"<[^>]+>", " ", r.get("content") or "").strip()[:500],
+            "published": str(r.get("created") or ""),
+        } for r in rows if (r.get("title") or "").strip()]
     items: list[dict] = []
     root = ET.fromstring(raw)
     # RSS 2.0
@@ -152,6 +177,14 @@ def run_scan(sources: list[dict] | None = None) -> dict:
     for src in (sources if sources is not None else load_sources()):
         try:
             for raw in fetch_feed(src["url"]):
+                # V2EX topic API returns by last reply, so old threads resurface;
+                # drop epoch-stamped items older than 14 days.
+                pub = str(raw.get("published") or "")
+                if pub.isdigit() and now.timestamp() - int(pub) > 14 * 86400:
+                    continue
+                hint = src.get("hint", "")
+                if hint:
+                    raw = {**raw, "summary": f"{raw.get('summary', '')} {hint}"}
                 item = classify({**raw, "source": src.get("name", src["url"])})
                 if item["id"] in seen:
                     continue
